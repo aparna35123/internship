@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Sample Page</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      color: #18212f;
+      background: linear-gradient(135deg, #eef6ff, #dbeafe);
+    }
+
+    .card {
+      width: min(100%, 620px);
+      padding: 48px;
+      text-align: center;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 18px 50px rgba(25, 55, 90, 0.16);
+    }
+
+    h1 {
+      margin-bottom: 16px;
+      color: #2458b3;
+      font-size: clamp(2rem, 8vw, 3.25rem);
+    }
+
+    p {
+      margin-bottom: 28px;
+      line-height: 1.6;
+      color: #526175;
+    }
+
+    a {
+      display: inline-block;
+      padding: 12px 24px;
+      color: #ffffff;
+      background: #2458b3;
+      border-radius: 999px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    a:hover,
+    a:focus {
+      background: #183f83;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Welcome!</h1>
+    <p>This is a simple sample HTML page created with HTML and CSS.</p>
+    <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">
+      Learn Web Development
+    </a>
+  </main>
+</body>
+</html>
