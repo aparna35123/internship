@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop fresh vegetables online from FreshBasket.">
+  <title>Shop Fresh Vegetables — FreshBasket</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="announcement">Order today — <strong>1-hour delivery</strong> available within 50 km</div>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">♣</span> FreshBasket</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="shop.html">Shop</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="orders.html">My Orders</a></li>
+        <li><a href="index.html#delivery">Delivery</a></li>
+      </ul>
+      <button class="cart-button" type="button" aria-label="Shopping basket">
+        <span aria-hidden="true">🛒</span><span class="cart-label">Basket</span><span class="cart-count">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="container page-hero">
+      <div class="eyebrow">Fresh vegetables online</div>
+      <h1>Build your fresh basket.</h1>
+      <p>Choose from locally sourced vegetables, add them to your basket, and order for quick home delivery within 50 km.</p>
+    </section>
+
+    <section class="container section" aria-labelledby="shop-heading">
+      <div class="filter-bar">
+        <div class="filter-buttons" aria-label="Filter vegetables">
+          <button class="active" type="button" data-filter="All">All</button>
+          <button type="button" data-filter="Daily">Daily Vegetables</button>
+          <button type="button" data-filter="Leafy">Leafy Greens</button>
+          <button type="button" data-filter="Root">Root Vegetables</button>
+        </div>
+        <div class="shop-search">
+          <input id="shopSearch" type="search" placeholder="Search vegetables..." aria-label="Search vegetables">
+        </div>
+      </div>
+      <h2 id="shop-heading" style="position:absolute;left:-9999px">Vegetable shop</h2>
+      <div class="shop-layout">
+        <div class="shop-products">
+          <div class="product-grid" id="shopGrid"></div>
+        </div>
+        <aside class="cart-panel" id="cartPanel" aria-labelledby="cart-heading">
+          <div class="cart-panel-head">
+            <div>
+              <span class="cart-kicker">Your order</span>
+              <h2 id="cart-heading">Shopping Cart</h2>
+            </div>
+            <span class="cart-badge"><span class="cart-count">0</span> kg</span>
+          </div>
+          <div class="cart-items" id="cartItems" aria-live="polite"></div>
+          <div class="cart-summary">
+            <div><span>Subtotal</span><strong id="cartSubtotal">₹0</strong></div>
+            <div><span>Delivery</span><strong id="cartDelivery">FREE</strong></div>
+            <div class="cart-total"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+          </div>
+          <button class="checkout-link" type="button" onclick="document.getElementById('checkout').scrollIntoView({behavior:'smooth'})">Go to checkout</button>
+        </aside>
+      </div>
+      <div class="shop-note"><strong>Delivery promise:</strong> express orders are delivered within 1 hour when available, for addresses within 50 km of our central location.</div>
+    </section>
+
+    <section class="section checkout" id="checkout" aria-labelledby="checkout-heading">
+      <div class="container checkout-grid">
+        <div class="checkout-copy">
+          <div class="eyebrow">Secure checkout</div>
+          <h2 id="checkout-heading">Complete your delivery details.</h2>
+          <p>Enter your details and choose a payment option. Online payment is a demo only and does not charge a real card.</p>
+        </div>
+        <form class="checkout-form" id="checkoutForm">
+          <div class="form-field">
+            <label for="customerName">Customer name</label>
+            <input id="customerName" name="customerName" type="text" autocomplete="name" required>
+          </div>
+          <div class="form-field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
+          </div>
+          <div class="form-field">
+            <label for="address">Delivery address</label>
+            <textarea id="address" name="address" rows="4" autocomplete="street-address" required></textarea>
+          </div>
+          <div class="delivery-check">
+            <div class="form-field">
+              <label for="deliveryLatitude">Delivery latitude</label>
+              <input id="deliveryLatitude" type="number" min="-90" max="90" step="0.000001" placeholder="Latitude" required>
+            </div>
+            <div class="form-field">
+              <label for="deliveryLongitude">Delivery longitude</label>
+              <input id="deliveryLongitude" type="number" min="-180" max="180" step="0.000001" placeholder="Longitude" required>
+            </div>
+            <button id="checkDelivery" type="button">Check 50 km coverage</button>
+            <button type="button" data-use-location>Use my location</button>
+            <div class="radius-status" id="checkoutDeliveryStatus" role="status"></div>
+          </div>
+          <fieldset class="payment-options">
+            <legend>Payment option</legend>
+            <label><input type="radio" name="payment" value="cod" checked> Cash on Delivery</label>
+            <label><input type="radio" name="payment" value="online"> Demo Online Payment</label>
+          </fieldset>
+          <div class="online-details" id="onlineDetails" hidden>
+            <p><strong>Demo only:</strong> use sample details. No real payment is processed.</p>
+            <div class="form-field">
+              <label for="cardNumber">Demo card number</label>
+              <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" pattern="[0-9]{16}" maxlength="16" placeholder="16 digits">
+            </div>
+            <div class="demo-card-row">
+              <div class="form-field">
+                <label for="expiry">Expiry</label>
+                <input id="expiry" name="expiry" type="text" inputmode="numeric" pattern="(0[1-9]|1[0-2])/[0-9]{2}" maxlength="5" placeholder="MM/YY">
+              </div>
+              <div class="form-field">
+                <label for="cvv">CVV</label>
+                <input id="cvv" name="cvv" type="password" inputmode="numeric" pattern="[0-9]{3,4}" maxlength="4" placeholder="3 or 4 digits">
+              </div>
+            </div>
+          </div>
+          <button class="place-order" id="placeOrder" type="submit" disabled>Place order</button>
+          <div class="checkout-status" id="checkoutStatus" role="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section delivery" aria-labelledby="order-heading">
+      <div class="container delivery-grid">
+        <div class="delivery-copy">
+          <div class="eyebrow">How ordering works</div>
+          <h2 id="order-heading">From basket to doorstep.</h2>
+          <p>Choose your vegetables, confirm your delivery address, and our local team prepares the order for fast delivery.</p>
+        </div>
+        <div class="radius-card">
+          <h3>Delivery coverage</h3>
+          <p>FreshBasket delivers within a 50 km radius of its central location.</p>
+          <form class="location-form" id="radiusForm">
+            <input id="latitude" type="number" min="-90" max="90" step="0.000001" placeholder="Latitude" required aria-label="Delivery latitude">
+            <input id="longitude" type="number" min="-180" max="180" step="0.000001" placeholder="Longitude" required aria-label="Delivery longitude">
+            <button type="submit">Check area</button>
+          </form>
+          <div class="location-actions">
+            <span>or</span>
+            <button type="button" data-use-location>Use my current location</button>
+          </div>
+          <div class="radius-status" id="radiusStatus" role="status"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true">♣</span> FreshBasket</a><p>Fresh produce, local growers, delivered with care.</p></div>
+      <div><h3>Explore</h3><ul><li><a href="index.html">Home</a></li><li><a href="about.html">Our story</a></li><li><a href="orders.html">My Orders</a></li><li><a href="index.html#delivery">Delivery area</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li>hello@freshbasket.local</li><li>+91 98765 43210</li><li>Mon–Sun: 7am–9pm</li></ul></div>
+    </div>
+    <div class="container footer-bottom">© 2026 FreshBasket. Fresh produce, local growers, cared for daily.</div>
+  </footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="delivery-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
