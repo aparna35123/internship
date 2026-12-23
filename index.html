@@ -1029,6 +1029,93 @@ img { display: block; width: 100%; object-fit: cover; }
   transition: transform .25s ease;
 }
 .contact-link:hover > b { transform: translate(3px, -3px); }
+.contact-form {
+  display: grid;
+  gap: 13px;
+  padding: 20px;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 22px;
+  background: rgba(255,255,255,.53);
+  box-shadow: 0 12px 32px rgba(77,55,115,.08);
+}
+.form-heading span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font: 800 16px "Manrope", sans-serif;
+}
+.form-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.contact-form label {
+  display: grid;
+  gap: 6px;
+}
+.contact-form label > span {
+  color: #786688;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid rgba(124,69,245,.14);
+  border-radius: 12px;
+  outline: 0;
+  padding: 11px 12px;
+  color: var(--ink);
+  background: rgba(255,255,255,.62);
+  font: 500 12px "DM Sans", sans-serif;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.contact-form textarea { resize: vertical; min-height: 92px; }
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #8c55ef;
+  box-shadow: 0 0 0 3px rgba(124,69,245,.11);
+}
+.contact-submit {
+  justify-self: start;
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 16px;
+  color: white;
+  background: linear-gradient(135deg, #7746ee, #a562ef);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(124,69,245,.21);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.contact-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(124,69,245,.28);
+}
+.contact-submit span { margin-left: 7px; }
+.form-status {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 11px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.form-status.success {
+  color: #2f765f;
+  background: rgba(186,239,218,.55);
+}
+.form-status.error {
+  color: #9a3f55;
+  background: rgba(255,199,211,.55);
+}
 
 .category-strip {
   width: min(1180px, calc(100% - 48px));
@@ -1446,6 +1533,8 @@ footer a:hover { color: var(--ink); }
   .contact-panel { padding: 38px 24px; gap: 38px; border-radius: 32px; }
   .contact-link { padding: 12px; gap: 11px; }
   .contact-icon { width: 42px; height: 42px; }
+  .contact-form { padding: 16px; }
+  .form-row { grid-template-columns: 1fr; }
   .category-strip { width: calc(100% - 32px); margin-bottom: 70px; }
   .category-title { display: none; }
   .inspiration-section, .collections { width: calc(100% - 32px); margin-bottom: 85px; }
@@ -1879,6 +1968,35 @@ footer a:hover { color: var(--ink); }
           <span><small>Contact</small><strong>+91 8072735123</strong></span>
           <b>↗</b>
         </a>
+
+        <form class="contact-form" action="/contact" method="post">
+          <div class="form-heading">
+            <span>Send a message</span>
+            <p>Tell me about your idea or opportunity.</p>
+          </div>
+          {% if contact_status == 'success' %}
+            <p class="form-status success" role="status">Your message was saved successfully.</p>
+          {% elif contact_status == 'invalid' %}
+            <p class="form-status error" role="alert">Please enter a valid name, email and message.</p>
+          {% elif contact_status == 'error' %}
+            <p class="form-status error" role="alert">Your message could not be saved. Please try again.</p>
+          {% endif %}
+          <div class="form-row">
+            <label>
+              <span>Name</span>
+              <input type="text" name="name" autocomplete="name" maxlength="100" required>
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" autocomplete="email" maxlength="255" required>
+            </label>
+          </div>
+          <label>
+            <span>Message</span>
+            <textarea name="message" rows="4" maxlength="2000" required></textarea>
+          </label>
+          <button class="contact-submit" type="submit">Send message <span>↗</span></button>
+        </form>
       </div>
     </div>
   </section>
